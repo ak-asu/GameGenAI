@@ -1,0 +1,10 @@
+{
+  "name": "runtime-monitor-lambda",
+  "version": "1.0.0",
+  "description": "Lambda function for runtime monitoring WebSocket handling",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.0.0",
+    "@aws-sdk/client-apigatewaymanagementapi": "^3.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:GetItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:Query",
+                "dynamodb:Scan"
+            ],
+            "Resource": [
+                "arn:aws:dynamodb:us-east-1:YOUR_ACCOUNT_ID:table/ai-game-generator-sessions-prod",
+                "arn:aws:dynamodb:us-east-1:YOUR_ACCOUNT_ID:table/ai-game-generator-games-prod"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::ai-game-generator-assets-prod/*",
+                "arn:aws:s3:::ai-game-generator-storage-YOUR_ACCOUNT_ID/*"
+            ]
+        }
+    ]
+}

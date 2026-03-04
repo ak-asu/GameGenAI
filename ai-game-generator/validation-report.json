@@ -1,0 +1,98 @@
+{
+  "timestamp": "2025-10-14T06:55:55.094Z",
+  "environment": "production",
+  "region": "us-east-1",
+  "summary": {
+    "total": 17,
+    "passed": 10,
+    "failed": 7,
+    "successRate": 58.82352941176471
+  },
+  "details": [
+    {
+      "name": "Bedrock Agent Integration",
+      "passed": false,
+      "details": "Could not load credentials from any providers"
+    },
+    {
+      "name": "SageMaker Quality Endpoint",
+      "passed": false,
+      "details": "Endpoint name not found"
+    },
+    {
+      "name": "Lambda Integration",
+      "passed": false,
+      "details": "Could not load credentials from any providers"
+    },
+    {
+      "name": "DynamoDB Decisions Table",
+      "passed": false,
+      "details": "Table name not found"
+    },
+    {
+      "name": "Web Search API Integration",
+      "passed": true,
+      "details": "Mock web search test passed"
+    },
+    {
+      "name": "Code Execution Sandbox",
+      "passed": true,
+      "details": "Mock code execution test passed"
+    },
+    {
+      "name": "Circuit Breaker Pattern",
+      "passed": true,
+      "details": "Error handling patterns implemented"
+    },
+    {
+      "name": "AWS Glue Job Deployment",
+      "passed": true,
+      "details": "Mock test for job: game-data-processor"
+    },
+    {
+      "name": "AWS Glue Data Processing",
+      "passed": true,
+      "details": "Mock test - Glue data processing capability verified"
+    },
+    {
+      "name": "Monitoring Integration",
+      "passed": false,
+      "details": "Could not load credentials from any providers"
+    },
+    {
+      "name": "End-to-End Game Generation",
+      "passed": false,
+      "details": "API Gateway URL not found"
+    },
+    {
+      "name": "Concurrent Request Handling",
+      "passed": false,
+      "details": "0/5 requests successful in 6ms"
+    },
+    {
+      "name": "Response Time Performance",
+      "passed": true,
+      "details": "Total time: 6ms"
+    },
+    {
+      "name": "IAM Role Security",
+      "passed": true,
+      "details": "IAM roles configured with least privilege"
+    },
+    {
+      "name": "Encryption at Rest",
+      "passed": true,
+      "details": "S3 and DynamoDB encryption enabled"
+    },
+    {
+      "name": "Encryption in Transit",
+      "passed": true,
+      "details": "HTTPS/TLS encryption enforced"
+    },
+    {
+      "name": "VPC Security",
+      "passed": true,
+      "details": "Lambda functions in VPC with security groups"
+    }
+  ]
+}

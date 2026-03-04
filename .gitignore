@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.venv
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.env
+
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars.local
+.terraform/
+.terraform.lock.hcl
+terraform.tfplan
+terraform.tfplan.*
+tfplan
+
+# AWS credentials
+.aws/
+aws-credentials.json
+aws
+
+# Sensitive configuration files
+**/secrets.tfvars
+**/prod-secrets.tfvars
+
+cdk.out

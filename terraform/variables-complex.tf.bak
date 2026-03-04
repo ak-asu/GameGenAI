@@ -1,0 +1,489 @@
+# Consolidated Variables for AI Game Generator Terraform Configuration
+
+# Core Environment Variables
+variable "aws_region" {
+  description = "AWS region for resources"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "environment" {
+  description = "Environment name (dev, staging, prod)"
+  type        = string
+  default     = "dev"
+}
+
+variable "project_name" {
+  description = "Project name for resource naming"
+  type        = string
+  default     = "ai-game-generator"
+}
+
+variable "application_name" {
+  description = "Name of the application"
+  type        = string
+  default     = "ai-game-generator"
+}
+
+variable "aws_account_id" {
+  description = "AWS account ID"
+  type        = string
+  default     = ""
+}
+
+# Terraform State Management
+variable "terraform_state_bucket" {
+  description = "S3 bucket for Terraform state"
+  type        = string
+  default     = "ai-game-generator-terraform-state"
+}
+
+variable "terraform_lock_table" {
+  description = "DynamoDB table for Terraform state locking"
+  type        = string
+  default     = "ai-game-generator-terraform-lock"
+}
+
+# Alert Configuration
+variable "alert_email" {
+  description = "Email address for alerts"
+  type        = string
+  default     = "alerts@example.com"
+}
+
+variable "critical_alert_email" {
+  description = "Email address for critical alerts"
+  type        = string
+  default     = "critical@example.com"
+}
+
+# Lambda Auto-scaling Variables
+variable "lambda_min_concurrency" {
+  description = "Minimum provisioned concurrency for Lambda functions"
+  type        = number
+  default     = 1
+}
+
+variable "lambda_max_concurrency" {
+  description = "Maximum provisioned concurrency for Lambda functions"
+  type        = number
+  default     = 100
+}
+
+variable "lambda_target_utilization" {
+  description = "Target utilization percentage for Lambda auto-scaling"
+  type        = number
+  default     = 70
+}
+
+variable "lambda_provisioned_concurrency" {
+  description = "Number of provisioned concurrent executions for Lambda"
+  type        = number
+  default     = 5
+}
+
+variable "lambda_reserved_concurrency" {
+  description = "Reserved concurrent executions for Lambda function"
+  type        = number
+  default     = 10
+}
+
+variable "lambda_timeout" {
+  description = "Lambda function timeout in seconds"
+  type        = number
+  default     = 300
+}
+
+variable "lambda_memory_size" {
+  description = "Lambda function memory size in MB"
+  type        = number
+  default     = 512
+}
+
+variable "lambda_duration_threshold" {
+  description = "Lambda duration threshold for alarms (milliseconds)"
+  type        = number
+  default     = 30000
+}
+
+variable "lambda_error_threshold" {
+  description = "Lambda error count threshold for alarms"
+  type        = number
+  default     = 5
+}
+
+variable "lambda_scale_out_cooldown" {
+  description = "Scale out cooldown period in seconds for Lambda"
+  type        = number
+  default     = 300
+}
+
+variable "lambda_scale_in_cooldown" {
+  description = "Scale in cooldown period in seconds for Lambda"
+  type        = number
+  default     = 300
+}
+
+# SageMaker Auto-scaling Variables
+variable "sagemaker_min_capacity" {
+  description = "Minimum instance count for SageMaker endpoints"
+  type        = number
+  default     = 1
+}
+
+variable "sagemaker_max_capacity" {
+  description = "Maximum instance count for SageMaker endpoints"
+  type        = number
+  default     = 10
+}
+
+variable "sagemaker_target_invocations_per_instance" {
+  description = "Target invocations per instance for SageMaker auto-scaling"
+  type        = number
+  default     = 1000
+}
+
+variable "sagemaker_target_invocations" {
+  description = "Target invocations for SageMaker auto-scaling"
+  type        = number
+  default     = 1000
+}
+
+variable "sagemaker_instance_type" {
+  description = "Instance type for SageMaker endpoints"
+  type        = string
+  default     = "ml.t3.medium"
+}
+
+variable "sagemaker_serverless_max_concurrency" {
+  description = "Maximum concurrency for SageMaker serverless inference"
+  type        = number
+  default     = 20
+}
+
+variable "sagemaker_serverless_memory_size" {
+  description = "Memory size for SageMaker serverless inference (MB)"
+  type        = number
+  default     = 2048
+}
+
+variable "sagemaker_latency_threshold" {
+  description = "SageMaker latency threshold for alarms (milliseconds)"
+  type        = number
+  default     = 10000
+}
+
+# VPC Configuration
+variable "create_vpc" {
+  description = "Whether to create a new VPC"
+  type        = bool
+  default     = true
+}
+
+variable "vpc_id" {
+  description = "VPC ID for Lambda and other resources"
+  type        = string
+  default     = ""
+}
+
+variable "private_subnet_ids" {
+  description = "Private subnet IDs for Lambda functions"
+  type        = list(string)
+  default     = []
+}
+
+variable "public_subnet_ids" {
+  description = "Public subnet IDs for load balancers"
+  type        = list(string)
+  default     = []
+}
+
+# Cost Monitoring Variables
+variable "monthly_budget_amount" {
+  description = "Monthly budget amount in USD"
+  type        = number
+  default     = 100
+}
+
+variable "cost_alert_threshold_percentage" {
+  description = "Budget threshold percentage for cost alerts"
+  type        = number
+  default     = 80
+}
+
+variable "cost_forecast_threshold_percentage" {
+  description = "Budget threshold percentage for forecasted cost alerts"
+  type        = number
+  default     = 100
+}
+
+# Monitoring Variables
+variable "log_retention_days" {
+  description = "CloudWatch log retention period in days"
+  type        = number
+  default     = 14
+}
+
+variable "dev_log_retention_days" {
+  description = "Log retention days for development environment"
+  type        = number
+  default     = 14
+}
+
+variable "prod_log_retention_days" {
+  description = "Log retention days for production environment"
+  type        = number
+  default     = 30
+}
+
+variable "metric_retention_days" {
+  description = "CloudWatch metric retention period in days"
+  type        = number
+  default     = 30
+}
+
+variable "alarm_evaluation_periods" {
+  description = "Number of evaluation periods for CloudWatch alarms"
+  type        = number
+  default     = 2
+}
+
+variable "alarm_datapoints_to_alarm" {
+  description = "Number of datapoints that must be breaching to trigger alarm"
+  type        = number
+  default     = 2
+}
+
+# Performance Optimization Variables
+variable "enable_xray_tracing" {
+  description = "Enable AWS X-Ray tracing"
+  type        = bool
+  default     = true
+}
+
+variable "enable_enhanced_monitoring" {
+  description = "Enable enhanced monitoring for all services"
+  type        = bool
+  default     = true
+}
+
+variable "enable_cost_optimization" {
+  description = "Enable cost optimization features"
+  type        = bool
+  default     = true
+}
+
+variable "enable_auto_scaling" {
+  description = "Enable auto-scaling for applicable services"
+  type        = bool
+  default     = true
+}
+
+# Common Tags
+variable "common_tags" {
+  description = "Common tags to apply to all resources"
+  type        = map(string)
+  default = {
+    Project     = "ai-game-generator"
+    ManagedBy   = "terraform"
+  }
+}
+
+# API Gateway Configuration Variables
+variable "domain_name" {
+  description = "Domain name for the application"
+  type        = string
+  default     = "localhost:3000"
+}
+
+variable "allowed_ip_ranges" {
+  description = "List of allowed IP ranges for API access"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "agent_orchestrator_function_arn" {
+  description = "ARN of the agent orchestrator Lambda function"
+  type        = string
+  default     = ""
+}
+
+variable "agent_orchestrator_function_name" {
+  description = "Name of the agent orchestrator Lambda function"
+  type        = string
+  default     = "ai-game-generator-agent-orchestrator"
+}
+
+# Cognito Configuration Variables
+variable "cognito_password_minimum_length" {
+  description = "Minimum password length for Cognito users"
+  type        = number
+  default     = 8
+}
+
+variable "cognito_token_validity_hours" {
+  description = "Token validity in hours"
+  type        = number
+  default     = 1
+}
+
+variable "cognito_refresh_token_validity_days" {
+  description = "Refresh token validity in days"
+  type        = number
+  default     = 30
+}
+
+# Rate Limiting Configuration
+variable "basic_plan_daily_quota" {
+  description = "Daily quota for basic usage plan"
+  type        = number
+  default     = 1000
+}
+
+variable "basic_plan_rate_limit" {
+  description = "Rate limit per second for basic plan"
+  type        = number
+  default     = 10
+}
+
+variable "basic_plan_burst_limit" {
+  description = "Burst limit for basic plan"
+  type        = number
+  default     = 20
+}
+
+variable "premium_plan_daily_quota" {
+  description = "Daily quota for premium usage plan"
+  type        = number
+  default     = 10000
+}
+
+variable "premium_plan_rate_limit" {
+  description = "Rate limit per second for premium plan"
+  type        = number
+  default     = 100
+}
+
+variable "premium_plan_burst_limit" {
+  description = "Burst limit for premium plan"
+  type        = number
+  default     = 200
+}
+
+# Alarm Thresholds
+variable "error_4xx_threshold" {
+  description = "Threshold for 4XX error alarm"
+  type        = number
+  default     = 10
+}
+
+variable "error_5xx_threshold" {
+  description = "Threshold for 5XX error alarm"
+  type        = number
+  default     = 5
+}
+
+variable "latency_threshold_ms" {
+  description = "Latency threshold in milliseconds"
+  type        = number
+  default     = 30000
+}
+
+# Caching Variables
+variable "cache_table_read_capacity" {
+  description = "DynamoDB cache table read capacity units"
+  type        = number
+  default     = 5
+}
+
+variable "cache_table_write_capacity" {
+  description = "DynamoDB cache table write capacity units"
+  type        = number
+  default     = 5
+}
+
+variable "cache_ttl_seconds" {
+  description = "Default cache TTL in seconds"
+  type        = number
+  default     = 3600
+}
+
+variable "data_capture_sampling_percentage" {
+  description = "Percentage of requests to capture for model monitoring"
+  type        = number
+  default     = 10
+}
+
+# Bedrock Variables
+variable "bedrock_model_throughput_units" {
+  description = "Provisioned throughput units for Bedrock models"
+  type        = number
+  default     = 1
+}
+
+variable "bedrock_agent_idle_session_ttl" {
+  description = "Bedrock agent idle session TTL in seconds"
+  type        = number
+  default     = 600
+}
+
+variable "amazon_q_application_id" {
+  description = "Amazon Q application ID"
+  type        = string
+  default     = ""
+}
+
+# Additional variables referenced in the configuration
+variable "monthly_budget_limit" {
+  description = "Monthly budget limit in USD"
+  type        = number
+  default     = 100
+}
+
+variable "daily_ai_budget_limit" {
+  description = "Daily AI services budget limit in USD"
+  type        = number
+  default     = 10
+}# 
+Missing variables that are referenced in the configuration
+variable "db_password" {
+  description = "Database password"
+  type        = string
+  sensitive   = true
+}
+
+variable "sagemaker_scale_out_cooldown" {
+  description = "Scale out cooldown period in seconds for SageMaker"
+  type        = number
+  default     = 300
+}
+
+variable "sagemaker_scale_in_cooldown" {
+  description = "Scale in cooldown period in seconds for SageMaker"
+  type        = number
+  default     = 300
+}
+
+variable "api_gateway_id" {
+  description = "API Gateway ID"
+  type        = string
+  default     = ""
+}
+
+variable "api_gateway_root_resource_id" {
+  description = "API Gateway root resource ID"
+  type        = string
+  default     = ""
+}
+
+variable "api_gateway_execution_arn" {
+  description = "API Gateway execution ARN"
+  type        = string
+  default     = ""
+}
+
+variable "api_gateway_url" {
+  description = "API Gateway URL"
+  type        = string
+  default     = ""
+}

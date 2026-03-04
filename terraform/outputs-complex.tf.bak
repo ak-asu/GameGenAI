@@ -1,0 +1,193 @@
+# Terraform Outputs
+
+# Bedrock Agent Outputs
+output "bedrock_agent_id" {
+  description = "ID of the Bedrock Agent"
+  value       = aws_bedrock_agent.game_generator_agent.id
+}
+
+output "bedrock_agent_arn" {
+  description = "ARN of the Bedrock Agent"
+  value       = aws_bedrock_agent.game_generator_agent.agent_arn
+}
+
+output "bedrock_agent_alias_id" {
+  description = "ID of the Bedrock Agent Alias"
+  value       = aws_bedrock_agent_alias.game_generator_alias.agent_alias_id
+}
+
+output "knowledge_base_id" {
+  description = "ID of the Knowledge Base"
+  value       = aws_bedrock_knowledge_base.game_templates.id
+}
+
+output "knowledge_base_arn" {
+  description = "ARN of the Knowledge Base"
+  value       = aws_bedrock_knowledge_base.game_templates.arn
+}
+
+output "opensearch_collection_endpoint" {
+  description = "OpenSearch Serverless Collection Endpoint"
+  value       = aws_opensearchserverless_collection.kb_collection.collection_endpoint
+}
+
+output "s3_bucket_name" {
+  description = "Name of the S3 bucket for game templates"
+  value       = aws_s3_bucket.game_templates.bucket
+}
+
+output "bedrock_agent_role_arn" {
+  description = "ARN of the Bedrock Agent IAM Role"
+  value       = aws_iam_role.bedrock_agent_role.arn
+}
+
+output "knowledge_base_role_arn" {
+  description = "ARN of the Knowledge Base IAM Role"
+  value       = aws_iam_role.bedrock_kb_role.arn
+}
+
+# Enhanced API Gateway Outputs
+output "api_gateway_id" {
+  description = "ID of the enhanced API Gateway"
+  value       = aws_api_gateway_rest_api.enhanced_api.id
+}
+
+output "api_gateway_execution_arn" {
+  description = "Execution ARN of the enhanced API Gateway"
+  value       = aws_api_gateway_rest_api.enhanced_api.execution_arn
+}
+
+output "api_gateway_dev_url" {
+  description = "URL of the development API Gateway stage"
+  value       = "https://${aws_api_gateway_rest_api.enhanced_api.id}.execute-api.${var.aws_region}.amazonaws.com/${aws_api_gateway_stage.dev.stage_name}"
+}
+
+output "api_gateway_prod_url" {
+  description = "URL of the production API Gateway stage"
+  value       = "https://${aws_api_gateway_rest_api.enhanced_api.id}.execute-api.${var.aws_region}.amazonaws.com/${aws_api_gateway_stage.prod.stage_name}"
+}
+
+output "cognito_user_pool_id" {
+  description = "ID of the Cognito User Pool"
+  value       = aws_cognito_user_pool.api_user_pool.id
+}
+
+output "cognito_user_pool_arn" {
+  description = "ARN of the Cognito User Pool"
+  value       = aws_cognito_user_pool.api_user_pool.arn
+}
+
+output "cognito_client_id" {
+  description = "ID of the Cognito User Pool Client"
+  value       = aws_cognito_user_pool_client.api_client.id
+}
+
+output "cognito_domain" {
+  description = "Cognito User Pool Domain"
+  value       = aws_cognito_user_pool_domain.api_domain.domain
+}
+
+output "basic_api_key_id" {
+  description = "ID of the basic API key"
+  value       = aws_api_gateway_api_key.basic_api_key.id
+  sensitive   = true
+}
+
+output "premium_api_key_id" {
+  description = "ID of the premium API key"
+  value       = aws_api_gateway_api_key.premium_api_key.id
+  sensitive   = true
+}
+
+output "basic_usage_plan_id" {
+  description = "ID of the basic usage plan"
+  value       = aws_api_gateway_usage_plan.basic_plan.id
+}
+
+output "premium_usage_plan_id" {
+  description = "ID of the premium usage plan"
+  value       = aws_api_gateway_usage_plan.premium_plan.id
+}
+
+output "api_gateway_dev_log_group" {
+  description = "CloudWatch log group for API Gateway development stage"
+  value       = aws_cloudwatch_log_group.api_gateway_dev.name
+}
+
+output "api_gateway_prod_log_group" {
+  description = "CloudWatch log group for API Gateway production stage"
+  value       = aws_cloudwatch_log_group.api_gateway_prod.name
+}
+
+output "sns_alerts_topic_arn" {
+  description = "ARN of the SNS topic for API alerts"
+  value       = aws_sns_topic.api_alerts.arn
+}
+
+# SageMaker Outputs
+output "sagemaker_domain_id" {
+  description = "SageMaker Domain ID"
+  value       = aws_sagemaker_domain.ai_game_generator_domain.id
+}
+
+output "game_quality_endpoint_name" {
+  description = "Game Quality Assessment Endpoint Name"
+  value       = aws_sagemaker_endpoint.game_quality_endpoint.name
+}
+
+output "engagement_endpoint_name" {
+  description = "User Engagement Prediction Endpoint Name"
+  value       = aws_sagemaker_endpoint.engagement_endpoint.name
+}
+
+output "sagemaker_execution_role_arn" {
+  description = "SageMaker Execution Role ARN"
+  value       = aws_iam_role.sagemaker_execution_role.arn
+}
+
+output "sagemaker_bucket_name" {
+  description = "S3 Bucket for SageMaker artifacts"
+  value       = aws_s3_bucket.sagemaker_bucket.bucket
+}
+
+# Glue Outputs
+output "glue_database_name" {
+  description = "Name of the Glue database"
+  value       = aws_glue_catalog_database.ai_game_generator_db.name
+}
+
+output "glue_job_name" {
+  description = "Name of the Glue job"
+  value       = aws_glue_job.game_data_processor.name
+}
+
+output "processed_data_bucket" {
+  description = "S3 bucket for processed game data"
+  value       = aws_s3_bucket.processed_game_data.bucket
+}
+
+output "glue_scripts_bucket" {
+  description = "S3 bucket for Glue scripts"
+  value       = aws_s3_bucket.glue_scripts.bucket
+}
+
+# Enhanced S3 Outputs
+output "game_storage_bucket_name" {
+  description = "Name of the game storage bucket"
+  value       = aws_s3_bucket.game_storage.id
+}
+
+output "model_artifacts_bucket_name" {
+  description = "Name of the model artifacts bucket"
+  value       = aws_s3_bucket.model_artifacts.id
+}
+
+output "s3_kms_key_id" {
+  description = "KMS key ID for S3 encryption"
+  value       = aws_kms_key.s3_encryption_key.key_id
+}
+
+output "s3_kms_key_arn" {
+  description = "KMS key ARN for S3 encryption"
+  value       = aws_kms_key.s3_encryption_key.arn
+}

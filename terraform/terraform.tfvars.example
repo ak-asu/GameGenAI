@@ -1,0 +1,74 @@
+# Example Terraform variables file
+# Copy this to terraform.tfvars and customize for your environment
+
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Project Configuration
+project_name = "ai-game-generator"
+application_name = "ai-game-generator"
+environment  = "dev"
+
+# Terraform State Management
+terraform_state_bucket = "your-terraform-state-bucket-name"
+terraform_lock_table   = "your-terraform-lock-table-name"
+
+# API Gateway Configuration
+domain_name = "localhost:3000"
+allowed_ip_ranges = ["0.0.0.0/0"]
+
+# Lambda Function Configuration
+agent_orchestrator_function_arn  = ""
+agent_orchestrator_function_name = "ai-game-generator-agent-orchestrator"
+
+# Lambda Auto-scaling Configuration
+lambda_max_concurrency = 100
+lambda_min_concurrency = 1
+lambda_target_utilization = 70
+lambda_memory_size = 512
+lambda_timeout = 300
+
+# Cognito Configuration
+cognito_password_minimum_length    = 8
+cognito_token_validity_hours       = 1
+cognito_refresh_token_validity_days = 30
+
+# Rate Limiting Configuration
+basic_plan_daily_quota    = 1000
+basic_plan_rate_limit     = 10
+basic_plan_burst_limit    = 20
+premium_plan_daily_quota  = 10000
+premium_plan_rate_limit   = 100
+premium_plan_burst_limit  = 200
+
+# CloudWatch Configuration
+dev_log_retention_days  = 14
+prod_log_retention_days = 30
+log_retention_days = 14
+
+# Alarm Thresholds
+error_4xx_threshold   = 10
+error_5xx_threshold   = 5
+latency_threshold_ms  = 30000
+alarm_evaluation_periods = 2
+
+# SageMaker Configuration
+create_vpc = true
+sagemaker_instance_type = "ml.t3.medium"
+sagemaker_min_capacity = 1
+sagemaker_max_capacity = 10
+
+# Budget Configuration
+monthly_budget_amount = 100
+monthly_budget_limit = 100
+daily_ai_budget_limit = 10
+
+# Feature Flags
+enable_xray_tracing = true
+enable_enhanced_monitoring = true
+enable_cost_optimization = true
+enable_auto_scaling = true
+
+# Notification Configuration
+alert_email = "your-email@example.com"
+critical_alert_email = "critical-alerts@example.com"

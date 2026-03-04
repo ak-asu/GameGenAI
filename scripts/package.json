@@ -1,0 +1,22 @@
+{
+  "name": "bedrock-validation-scripts",
+  "version": "1.0.0",
+  "description": "Validation scripts for Bedrock AgentCore infrastructure",
+  "type": "module",
+  "scripts": {
+    "validate": "node validate-bedrock-setup.js",
+    "install-deps": "npm install"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock": "^3.899.0",
+    "@aws-sdk/client-bedrock-agent-runtime": "^3.899.0"
+  },
+  "keywords": [
+    "aws",
+    "bedrock",
+    "validation",
+    "testing"
+  ],
+  "author": "AI Game Generator",
+  "license": "MIT"
+}

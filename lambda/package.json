@@ -1,0 +1,40 @@
+{
+  "name": "enhanced-ai-agent-integration",
+  "version": "2.0.0",
+  "description": "Enhanced AWS Lambda functions for AI Agent integration with all AWS services",
+  "main": "enhanced-agent-orchestrator-simple.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "deploy": "zip -r enhanced-agent-orchestrator.zip . -x \"*.zip\" \"node_modules/.cache/*\" \"__tests__/*\"",
+    "deploy-layer": "mkdir -p layer/nodejs && cp package*.json layer/nodejs/ && cd layer/nodejs && npm install --production && cd ../.. && zip -r aws-sdk-layer.zip layer/",
+    "install-deps": "npm install --production",
+    "clean": "rm -rf node_modules layer *.zip"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-agent": "^3.899.0",
+    "@aws-sdk/client-bedrock-agent-runtime": "^3.899.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.899.0",
+    "@aws-sdk/client-qbusiness": "^3.899.0",
+    "@aws-sdk/client-sagemaker-runtime": "^3.899.0",
+    "@aws-sdk/client-glue": "^3.899.0",
+    "@aws-sdk/client-rds": "^3.899.0",
+    "@aws-sdk/client-dynamodb": "^3.899.0",
+    "@aws-sdk/client-xray": "^3.899.0",
+    "@aws-sdk/client-cloudwatch": "^3.899.0",
+    "@aws-lambda-powertools/logger": "^2.8.0",
+    "@aws-lambda-powertools/tracer": "^2.8.0",
+    "@aws-lambda-powertools/metrics": "^2.8.0"
+  },
+  "keywords": [
+    "aws",
+    "lambda",
+    "bedrock",
+    "ai",
+    "agent"
+  ],
+  "author": "AI Game Generator",
+  "license": "MIT"
+}

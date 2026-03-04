@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Lambda Errors",
+        "queryString": "fields @timestamp, @message | filter @message like /ERROR/ | sort @timestamp desc | limit 100",
+        "logGroups": ["/aws/lambda/ai-game-generator-enhanced-agent-orchestrator-production"]
+    },
+    {
+        "name": "Game Generation Performance",
+        "queryString": "fields @timestamp, @duration, @message | filter @message like /game generation/ | stats avg(@duration) by bin(5m)",
+        "logGroups": ["/aws/lambda/ai-game-generator-enhanced-agent-orchestrator-production"]
+    },
+    {
+        "name": "Bedrock Model Usage",
+        "queryString": "fields @timestamp, @message | filter @message like /bedrock/ | stats count() by bin(1h)",
+        "logGroups": ["/aws/lambda/ai-game-generator-enhanced-agent-orchestrator-production"]
+    },
+    {
+        "name": "SageMaker Endpoint Calls",
+        "queryString": "fields @timestamp, @message | filter @message like /sagemaker/ | stats count() by bin(1h)",
+        "logGroups": ["/aws/lambda/ai-game-generator-enhanced-agent-orchestrator-production"]
+    }
+]

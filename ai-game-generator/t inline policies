@@ -1,0 +1,24 @@
+{
+    "AttachedPolicies": [
+        {
+            "PolicyName": "AWSGlueServiceRole",
+            "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole"
+        },
+        {
+            "PolicyName": "CloudWatchFullAccess",
+            "PolicyArn": "arn:aws:iam::aws:policy/CloudWatchFullAccess"
+        },
+        {
+            "PolicyName": "AWSLambdaBasicExecutionRole",
+            "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        },
+        {
+            "PolicyName": "AmazonSageMakerFullAccess",
+            "PolicyArn": "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess"
+        },
+        {
+            "PolicyName": "AmazonBedrockFullAccess",
+            "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+        }
+    ]
+}

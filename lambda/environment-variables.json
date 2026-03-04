@@ -1,0 +1,25 @@
+{
+  "Variables": {
+    "NODE_ENV": "production",
+    "LOG_LEVEL": "INFO",
+    "BEDROCK_AGENT_ID": "NOT_CONFIGURED",
+    "BEDROCK_AGENT_ALIAS_ID": "NOT_CONFIGURED",
+    "SAGEMAKER_GAME_QUALITY_ENDPOINT": "NOT_CONFIGURED",
+    "SAGEMAKER_ENGAGEMENT_ENDPOINT": "NOT_CONFIGURED",
+    "AMAZON_Q_APPLICATION_ID": "NOT_CONFIGURED",
+    "DYNAMODB_SESSIONS_TABLE": "ai-game-generator-sessions-prod",
+    "DYNAMODB_GAMES_TABLE": "ai-game-generator-games-prod",
+    "S3_BUCKET": "ai-game-generator-assets-prod",
+    "GLUE_JOB_NAME": "game-data-processor",
+    "GLUE_S3_INPUT_PATH": "s3://ai-game-generator-assets-prod/input/",
+    "GLUE_S3_OUTPUT_PATH": "s3://ai-game-generator-assets-prod/output/",
+    "POWERTOOLS_SERVICE_NAME": "ai-game-generator",
+    "POWERTOOLS_METRICS_NAMESPACE": "AIGameGenerator",
+    "POWERTOOLS_LOGGER_LOG_EVENT": "true",
+    "POWERTOOLS_TRACER_CAPTURE_RESPONSE": "true",
+    "POWERTOOLS_TRACER_CAPTURE_ERROR": "true",
+    "LAMBDA_TIMEOUT": "300",
+    "MAX_RETRY_ATTEMPTS": "3",
+    "BACKOFF_MULTIPLIER": "2"
+  }
+}

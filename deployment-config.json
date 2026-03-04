@@ -1,0 +1,44 @@
+{
+  "aws": {
+    "region": "us-east-1",
+    "environment": "production",
+    "project": "ai-game-generator"
+  },
+  "lambda": {
+    "functions": {
+      "agent-orchestrator": {
+        "name": "AiGameGeneratorStack-AgentOrchestratorFunction",
+        "handler": "enhanced-agent-orchestrator-simple.handler",
+        "runtime": "nodejs20.x",
+        "timeout": 300,
+        "memory": 1024
+      },
+      "websocket": {
+        "name": "AiGameGeneratorStack-WebSocketFunction",
+        "handler": "index.handler",
+        "runtime": "nodejs20.x",
+        "timeout": 30,
+        "memory": 256
+      }
+    },
+    "environment": {
+      "BEDROCK_REGION": "us-east-1",
+      "DYNAMODB_TABLE": "ai-game-generator-sessions-prod",
+      "DYNAMODB_GAMES_TABLE": "ai-game-generator-games-prod",
+      "S3_BUCKET": "ai-game-generator-assets-prod",
+      "API_GATEWAY_URL": "https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod",
+      "WEBSOCKET_URL": "wss://YOUR_WEBSOCKET_ID.execute-api.us-east-1.amazonaws.com/prod",
+      "WEBSOCKET_ENDPOINT": "https://YOUR_WEBSOCKET_ID.execute-api.us-east-1.amazonaws.com/prod",
+      "AGENT_ORCHESTRATOR_FUNCTION": "AiGameGeneratorStack-AgentOrchestratorFunction",
+      "SESSIONS_TABLE": "ai-game-generator-sessions-prod"
+    }
+  },
+  "frontend": {
+    "s3_bucket": "ai-game-generator-frontend-prod",
+    "cloudfront_distribution": "YOUR_CLOUDFRONT_DISTRIBUTION_ID"
+  },
+  "monitoring": {
+    "alert_email": "admin@example.com",
+    "log_retention_days": 30
+  }
+}

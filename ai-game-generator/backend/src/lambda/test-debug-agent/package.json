@@ -1,0 +1,21 @@
+{
+  "name": "test-debug-agent-lambda",
+  "version": "1.0.0",
+  "description": "Lambda function for Test/Debug Agent",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.899.0",
+    "@aws-sdk/client-s3": "^3.899.0",
+    "puppeteer": "^21.11.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.119",
+    "@types/node": "^20.6.0",
+    "@types/puppeteer": "^7.0.4",
+    "typescript": "^5.2.2"
+  }
+}
